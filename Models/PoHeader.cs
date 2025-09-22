@@ -16,7 +16,7 @@ namespace InventoryBeginners.Models
 
         [Required]
         [DataType(DataType.DateTime)]
-        public DateTime PoDate { get; set; }
+        public DateTime PoDate { get; set; } = DateTime.Now.Date;
 
         [Required]
         [ForeignKey("Supplier")]
@@ -53,7 +53,7 @@ namespace InventoryBeginners.Models
 
         [Required]
         [DataType(DataType.DateTime)]
-        public DateTime QuotationDate { get; set; }
+        public DateTime QuotationDate { get; set; } = DateTime.Now.Date;
 
         [Required]
         [MaxLength(500)]

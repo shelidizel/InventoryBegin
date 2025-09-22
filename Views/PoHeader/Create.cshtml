@@ -31,15 +31,20 @@
                         <div class="row">
                             <div class="col-md-4 mb-3">
                                 <label asp-for="SupplierId" class="form-label"></label>
-                                <select asp-for="SupplierId" class="form-control" asp-items="ViewBag.SupplierId"></select>
+                                <select asp-for="SupplierId" class="form-control" asp-items="ViewBag.SupplierList"></select>
+                               <span asp-validation-for="SupplierId" class="text-danger"></span>
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label asp-for="BaseCurrencyId" class="form-label"></label>
-                                <select asp-for="BaseCurrencyId" class="form-control" asp-items="ViewBag.BaseCurrencyId"></select>
+                                <select asp-for="BaseCurrencyId" class="form-control" asp-items="ViewBag.CurrencyList"></select>
+                                <span asp-validation-for="BaseCurrencyId" class="text-danger"></span>
+
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label asp-for="PoCurrencyId" class="form-label"></label>
-                                <select asp-for="PoCurrencyId" class="form-control" asp-items="ViewBag.PoCurrencyId"></select>
+                                <select asp-for="PoCurrencyId" class="form-control" asp-items="ViewBag.CurrencyList"></select>
+                                <span asp-validation-for="PoCurrencyId" class="text-danger"></span>
+
                             </div>
                         </div>
 
@@ -81,7 +86,7 @@
                         </div>
 
                         <div class="col-12 ml-5">
-                            <table id="CodesTable" class="table table-borderless table-sm mb-0 pb-0">
+                            <table id="ProductsTable" class="table table-borderless table-sm mb-0 pb-0">
                                 <thead>
                                     <tr>
                                         <th>
@@ -89,6 +94,9 @@
                                         </th>
                                         <th>
                                             Quantity
+                                        </th>
+                                        <th>
+                                            FOB
                                         </th>
                                         <th>
                                             Price
@@ -155,7 +163,7 @@
 <script>
     function AddItem(btn){
         var table;
-        table = document.getElementById('CodesTable')
+        table = document.getElementById('ProductsTable')
         var rows = table.getElementsByTagName('tr')
         var rowOuterHtml = rows[rows.length - 1].outerHTML
 
@@ -182,6 +190,14 @@
     }
 
     function DeleteItem(btn) {
+
+        var table = document.getElementById('ProductsTable');
+        var rows = table.getElementsByTagName('tr');
+
+        if(rows.length == 2){
+            alert("This row cannot be deleted");
+            return
+        }
         $(btn).closest('tr').remove();
     }
 
@@ -197,5 +213,11 @@
 
         $form.validate($form.data("unobtrusiveValidation").options)
     }
+
+    document.getElementById('ProductsTable').addEventListener('change', function(event) {
+        console.log("stuff changed over here")
+        console.log(event.target.value)
+    })
+    
 </script>
 }

@@ -20,14 +20,19 @@ namespace InventoryBeginners.Models
 
         public virtual Product Product { get; private set; }
 
+        [Required]
+        [Range(1, 1000, ErrorMessage = "Product quantity should be greater than 0 and lesser than 1000")]
         public decimal Quantity { get; set; }
 
 
+
+        [Range(1, 1000, ErrorMessage = "Product quantity should be greater than 0 and lesser than 1000")]
         [DisplayFormat(DataFormatString = "{0:0.000}", ApplyFormatInEditMode = true)]
         [Column(TypeName = "smallmoney")]
         [Required]
         public decimal Fob { get; set; }
 
+        [Range(1, 1000, ErrorMessage = "Product quantity should be greater than 0 and lesser than 1000")]
         [DisplayFormat(DataFormatString = "{0:0.000}", ApplyFormatInEditMode = true)]
         [Column(TypeName = "smallmoney")]
         [Required]
