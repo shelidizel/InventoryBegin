@@ -9,14 +9,14 @@ using CodesByAniz.Tools;
 
 namespace InventoryBeginners.Interfaces
 {
-    public interface IPurchaseOrder
+    public interface IJournal
     {
-        PaginatedList<PoHeader> GetItems(string SortProperty, SortOrder sortOrder, string SearchText = "", int pageIndex = 1, int pageSize = 5); //read all
-        PoHeader GetItem(int id); // read particular item
+        PaginatedList<Journal> GetItems(string SortProperty, SortOrder sortOrder, string SearchText = "", int pageIndex = 1, int pageSize = 5); //read all
+        Journal GetItem(int id); // read particular item
 
-        bool Create(PoHeader supplier);
-        bool Edit(PoHeader supplier);
-        bool Delete(PoHeader supplier);
+        bool Create(Journal supplier);
+        bool Edit(Journal supplier);
+        bool Delete(Journal supplier);
         public bool IsPoNumberExists(string poNumber);
         public bool IsPoNumberExists(string poNumber, int id);
 

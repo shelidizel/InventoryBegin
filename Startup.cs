@@ -44,7 +44,7 @@ namespace InventoryBeginners
             services.AddScoped<IProductProfile, ProductProfileRepo>();
             services.AddScoped<IProductGroup, ProductGroupRepo>();
             services.AddScoped<ICurrency, CurrencyRepo>();
-            services.AddScoped<IPurchaseOrder, PurchaseOrderRepo>();
+            services.AddScoped<IJournal, JournalRepo>();
             //services.AddScoped<IProductAttribute, ProductAttributeRepo>();
 
             services.AddDbContext<InventoryContext>(options => options.UseSqlServer(Configuration.GetConnectionString("dbconn")));

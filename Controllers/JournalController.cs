@@ -10,11 +10,11 @@ using System.Linq;
 
 namespace InventoryBeginners.Controllers
 {
-    public class PoHeaderController : Controller
+    public class JournalController : Controller
     {
 
 
-        private readonly IPurchaseOrder _Repo;
+        private readonly IJournal _Repo;
 
         private readonly IProduct _productRepo;
 
@@ -23,7 +23,7 @@ namespace InventoryBeginners.Controllers
         private readonly ICurrency _currencyRepo;
 
         
-        public PoHeaderController(IPurchaseOrder repo, IProduct productRepo, ISupplier supplierRepo, ICurrency currencyRepo)
+        public JournalController(IJournal repo, IProduct productRepo, ISupplier supplierRepo, ICurrency currencyRepo)
         {
             _Repo = repo;
             _productRepo = productRepo;
@@ -42,7 +42,7 @@ namespace InventoryBeginners.Controllers
 
             ViewBag.SearchText = SearchText;
 
-            PaginatedList<PoHeader> items = _Repo.GetItems(sortModel.SortedProperty, sortModel.SortedOrder, SearchText, pg, pageSize);
+            PaginatedList<Journal> items = _Repo.GetItems(sortModel.SortedProperty, sortModel.SortedOrder, SearchText, pg, pageSize);
 
 
             var pager = new PagerModel(items.TotalRecords, pg, pageSize);
@@ -61,8 +61,9 @@ namespace InventoryBeginners.Controllers
         public IActionResult Create()
         {
 
-            PoHeader item = new PoHeader();
-            item.PoDetails.Add(new PoDetail() { Id = 1 });
+            Journal item = new Journal();
+            item.JournalBSs.Add(new JournalBS() { Id = 1 });
+            item.JournalPLs.Add(new JournalPL() { JournalPID = 1 });
             ViewBag.ProductList = GetProducts();
             ViewBag.SupplierList = GetSuppliers();
             ViewBag.CurrencyList = GetCurrencies();
@@ -71,7 +72,7 @@ namespace InventoryBeginners.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(PoHeader item)
+        public IActionResult Create(Journal item)
         {
             bool bolret = false;
             string errMessage = "";

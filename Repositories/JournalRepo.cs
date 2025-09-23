@@ -13,16 +13,16 @@ using CodesByAniz.Tools;
 
 namespace InventoryBeginners.Repositories
 {
-    public class PurchaseOrderRepo : IPurchaseOrder
+    public class JournalRepo : IJournal
     {
         private readonly InventoryContext _context;
 
         private string _errors = "";
-        public PurchaseOrderRepo(InventoryContext context) // will be passed by dependency injection.
+        public JournalRepo(InventoryContext context) // will be passed by dependency injection.
         {
             _context = context;
         }
-        public bool Create(PoHeader PoHeader)
+        public bool Create(Journal PoHeader)
         {
             bool retVal = false;
             
@@ -50,7 +50,7 @@ namespace InventoryBeginners.Repositories
                 
         }
 
-        public bool Delete(PoHeader PoHeader)
+        public bool Delete(Journal PoHeader)
         {
 
             _context.PoHeaders.Attach(PoHeader);
@@ -59,7 +59,7 @@ namespace InventoryBeginners.Repositories
             return false;
         }
 
-        public bool Edit(PoHeader PoHeader)
+        public bool Edit(Journal PoHeader)
         {
             _context.PoHeaders.Attach(PoHeader);
             _context.Entry(PoHeader).State = EntityState.Modified;
@@ -68,7 +68,7 @@ namespace InventoryBeginners.Repositories
         }
 
 
-        private List<PoHeader> DoSort(List<PoHeader> items, string SortProperty, SortOrder sortOrder)
+        private List<Journal> DoSort(List<Journal> items, string SortProperty, SortOrder sortOrder)
         {
 
             if (SortProperty.ToLower() == "ponumber")
@@ -96,9 +96,9 @@ namespace InventoryBeginners.Repositories
             return items;
         }
 
-        public PaginatedList<PoHeader> GetItems(string SortProperty, SortOrder sortOrder, string SearchText = "", int pageIndex = 1, int pageSize = 5)
+        public PaginatedList<Journal> GetItems(string SortProperty, SortOrder sortOrder, string SearchText = "", int pageIndex = 1, int pageSize = 5)
         {
-            List<PoHeader> items;
+            List<Journal> items;
 
             if (SearchText != "" && SearchText != null)
             {
@@ -119,15 +119,16 @@ namespace InventoryBeginners.Repositories
 
         items = DoSort(items, SortProperty, sortOrder);
 
-            PaginatedList<PoHeader> retItems = new PaginatedList<PoHeader>(items, pageIndex, pageSize);
+            PaginatedList<Journal> retItems = new PaginatedList<Journal>(items, pageIndex, pageSize);
 
             return retItems;
         }
 
-        public PoHeader GetItem(int id)
+        public Journal GetItem(int id)
         {
-            PoHeader item = _context.PoHeaders.Where(u => u.Id == id)
-                .Include(p => p.PoDetails)
+            Journal item = _context.PoHeaders.Where(u => u.Id == id)
+                .Include(p => p.JournalBSs)
+                .Include(p => p.JournalPLs)
                 .FirstOrDefault();
 
 

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace InventoryBeginners.Models
 {
-    public class PoDetail
+    public class JournalBS
     {
         [Key]
         public int Id { get; set; }
@@ -12,7 +12,7 @@ namespace InventoryBeginners.Models
         [ForeignKey("PoHeader")]
         public int PoHeaderId { get; set; }
 
-        public virtual PoHeader PoHeader { get; private set; }
+        public virtual Journal PoHeader { get; private set; }
 
         [Required]
         [ForeignKey("Product")]

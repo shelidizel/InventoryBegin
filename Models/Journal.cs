@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace InventoryBeginners.Models
 {
-    public class PoHeader
+    public class Journal
     {
         [Key]
         public int Id { get; set; }
@@ -63,6 +63,8 @@ namespace InventoryBeginners.Models
         [MaxLength(500)]
         public string Remarks { get; set; }
 
-        public virtual List<PoDetail> PoDetails { get; set; } = new List<PoDetail>();
+        public virtual List<JournalBS> JournalBSs { get; set; } = new List<JournalBS>();
+
+        public virtual List<JournalPL> JournalPLs { get; set; } = new List<JournalPL>();
     }
 }

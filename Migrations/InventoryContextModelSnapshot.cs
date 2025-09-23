@@ -22,6 +22,29 @@ namespace InventoryBeginners.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("InventoryBeginners.Models.Account", b =>
+                {
+                    b.Property<int>("AccountID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AccountID"));
+
+                    b.Property<string>("AccountName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Descrition")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("AccountID");
+
+                    b.ToTable("Account");
+                });
+
             modelBuilder.Entity("InventoryBeginners.Models.Brand", b =>
                 {
                     b.Property<int>("Id")
@@ -99,40 +122,7 @@ namespace InventoryBeginners.Migrations
                     b.ToTable("Currencies");
                 });
 
-            modelBuilder.Entity("InventoryBeginners.Models.PoDetail", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<decimal>("Fob")
-                        .HasColumnType("smallmoney");
-
-                    b.Property<int>("PoHeaderId")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("PrcInBaseCurr")
-                        .HasColumnType("smallmoney");
-
-                    b.Property<string>("ProductCode")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(6)");
-
-                    b.Property<decimal>("Quantity")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PoHeaderId");
-
-                    b.HasIndex("ProductCode");
-
-                    b.ToTable("PoDetail");
-                });
-
-            modelBuilder.Entity("InventoryBeginners.Models.PoHeader", b =>
+            modelBuilder.Entity("InventoryBeginners.Models.Journal", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -190,6 +180,104 @@ namespace InventoryBeginners.Migrations
                     b.HasIndex("SupplierId");
 
                     b.ToTable("PoHeaders");
+                });
+
+            modelBuilder.Entity("InventoryBeginners.Models.JournalBS", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Fob")
+                        .HasColumnType("smallmoney");
+
+                    b.Property<int>("PoHeaderId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PrcInBaseCurr")
+                        .HasColumnType("smallmoney");
+
+                    b.Property<string>("ProductCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(6)");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PoHeaderId");
+
+                    b.HasIndex("ProductCode");
+
+                    b.ToTable("PoDetail");
+                });
+
+            modelBuilder.Entity("InventoryBeginners.Models.JournalPL", b =>
+                {
+                    b.Property<int>("JournalPID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("JournalPID"));
+
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("Isstart")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("JournalId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MeasureID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("JournalPID");
+
+                    b.HasIndex("AccountId");
+
+                    b.HasIndex("JournalId");
+
+                    b.HasIndex("MeasureID");
+
+                    b.ToTable("JournalPL");
+                });
+
+            modelBuilder.Entity("InventoryBeginners.Models.Measure", b =>
+                {
+                    b.Property<int>("MeasureID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MeasureID"));
+
+                    b.Property<string>("MeasureCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("MeasureName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("MeasureID");
+
+                    b.ToTable("Measure");
                 });
 
             modelBuilder.Entity("InventoryBeginners.Models.Product", b =>
@@ -563,26 +651,7 @@ namespace InventoryBeginners.Migrations
                     b.Navigation("Currencies");
                 });
 
-            modelBuilder.Entity("InventoryBeginners.Models.PoDetail", b =>
-                {
-                    b.HasOne("InventoryBeginners.Models.PoHeader", "PoHeader")
-                        .WithMany("PoDetails")
-                        .HasForeignKey("PoHeaderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("InventoryBeginners.Models.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductCode")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("PoHeader");
-
-                    b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("InventoryBeginners.Models.PoHeader", b =>
+            modelBuilder.Entity("InventoryBeginners.Models.Journal", b =>
                 {
                     b.HasOne("InventoryBeginners.Models.Currency", "Currency")
                         .WithMany()
@@ -607,6 +676,48 @@ namespace InventoryBeginners.Migrations
                     b.Navigation("POCurrency");
 
                     b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("InventoryBeginners.Models.JournalBS", b =>
+                {
+                    b.HasOne("InventoryBeginners.Models.Journal", "PoHeader")
+                        .WithMany("JournalBSs")
+                        .HasForeignKey("PoHeaderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventoryBeginners.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductCode")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PoHeader");
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("InventoryBeginners.Models.JournalPL", b =>
+                {
+                    b.HasOne("InventoryBeginners.Models.Account", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventoryBeginners.Models.Journal", null)
+                        .WithMany("JournalPLs")
+                        .HasForeignKey("JournalId");
+
+                    b.HasOne("InventoryBeginners.Models.Measure", "Measure")
+                        .WithMany()
+                        .HasForeignKey("MeasureID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+
+                    b.Navigation("Measure");
                 });
 
             modelBuilder.Entity("InventoryBeginners.Models.Product", b =>
@@ -695,9 +806,11 @@ namespace InventoryBeginners.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("InventoryBeginners.Models.PoHeader", b =>
+            modelBuilder.Entity("InventoryBeginners.Models.Journal", b =>
                 {
-                    b.Navigation("PoDetails");
+                    b.Navigation("JournalBSs");
+
+                    b.Navigation("JournalPLs");
                 });
 #pragma warning restore 612, 618
         }

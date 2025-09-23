@@ -28,9 +28,9 @@ namespace InventoryBeginners.Data
 
         public virtual DbSet<Currency> Currencies { get; set; }
 
-        public virtual DbSet<PoHeader> PoHeaders { get; set; }
+        public virtual DbSet<Journal> PoHeaders { get; set; }
 
-        public virtual DbSet<PoDetail> PoDetail { get; set; }
+        public virtual DbSet<JournalBS> PoDetail { get; set; }
 
 
     }
